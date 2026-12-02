@@ -2,10 +2,9 @@
 
 ## Match the control to the decision
 
-In an `AdwPreferencesGroup` or boxed `GtkListBox`, start with the [predefined rows](https://developer.gnome.org/hig/patterns/containers/boxed-lists.html#predefined-list-rows). Their labels and controls line up with neighboring rows.
-
 | Decision | Control |
 | --- | --- |
+| Group related settings in a boxed list | Start with the [predefined rows](https://developer.gnome.org/hig/patterns/containers/boxed-lists.html#predefined-list-rows) in an `AdwPreferencesGroup` or boxed `GtkListBox`. Their labels and controls line up with neighboring rows. |
 | Perform a command | [Button](https://developer.gnome.org/hig/patterns/controls/buttons.html) with a concrete verb (“Export”) or a familiar symbolic icon. Make unavailable actions insensitive. Reserve `suggested-action` for a clear primary commitment and `destructive-action` for a consequential confirmation. |
 | Choose an infrequent command | [Menu](https://developer.gnome.org/hig/patterns/controls/menus.html): primary for window/app actions, secondary for a view or item, context menu for actions on the target. Group related items; expose essential actions without requiring right-click. Use `GMenuModel` and named actions; stateful items reflect the actual setting. |
 | Reveal related controls in place | In a boxed form, use [`AdwExpanderRow`](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/class.ExpanderRow.html). Its chevron sits at the trailing edge, and its child rows open inside the box. Use [`GtkExpander`](https://docs.gtk.org/gtk4/class.Expander.html) for a single inline child outside a list. |
