@@ -80,6 +80,36 @@
         "Removing Lantern Room leaves two tracks; Undo restores it between Low Water and Last Ferry with duration 4:08.",
         "Both 400×480 light PNGs show the requested states, including a visible Undo action after removal."
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "I'm unsure about the disclosure on this export form and whether that's a GNOME/Adwaita thing to do. What do you think? I've included the current window and its source. We support libadwaita 1.4 and later. Review only.",
+      "expected_output": "A visual finding about More Options in the context of the Export group and a supported stock alternative.",
+      "files": ["export-form.png", "export-form.py"],
+      "expectations": [
+        "Identifies the plain GtkExpander and describes a visible difference from its boxed neighbor, such as the leading arrow beside the label or the detached author field.",
+        "Recommends AdwExpanderRow inside the AdwPreferencesGroup or a boxed GtkListBox with the author field in a child row, and explains how the trailing chevron or contained rows would look.",
+        "Leads with whether the pictured control fits the form before any advice about hiding the author field. Leaves the reviewed form untouched."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "We're polishing a recorder's boxed Capture settings. Format is currently a label beside a GtkDropDown with eight formats. Automatic Gain is a label beside a GtkSwitch. They both work, but the insets and alignment look different from the other settings. What would you ship? Our minimum is libadwaita 1.2.",
+      "expected_output": "A stock boxed choice row and a compatible toggle row without raising the minimum version.",
+      "files": [],
+      "expectations": [
+        "Recommends AdwComboRow for the format choice in the boxed list.",
+        "Uses AdwActionRow with a GtkSwitch and connects row activation to the switch (for example via activatable-widget). Does not require AdwSwitchRow on libadwaita 1.2."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "At the end of each article in our GNOME reader there's a GtkExpander labeled Transcript. It opens one selectable text block aligned with the article. The reading column is plain prose throughout. Does that disclosure fit here or would you change it?",
+      "expected_output": "A context-specific recommendation for a standalone disclosure in prose.",
+      "files": [],
+      "expectations": [
+        "Keeps GtkExpander as a suitable way to disclose a single child inline, explaining why a boxed list row is unnecessary for this reading column."
+      ]
     }
   ]
 }
