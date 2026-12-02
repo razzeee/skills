@@ -58,6 +58,10 @@ Applies the C type conventions used in Mutter, xdg-desktop-portal, Flatpak, and 
 - Uses `size_t` for array indexes, collection lengths, and related loop counters
 - Preserves GLib types where they carry useful semantics or an existing interface requires them
 
+### `gnome-adwaita`
+
+Designs, builds, and reviews native GTK 4 and libadwaita interfaces. Covers visual hierarchy, typography, adaptive navigation, accessible controls, and refining the running window from screenshots.
+
 ## Install
 
 ```bash
@@ -78,6 +82,10 @@ npx skills add razzeee/skills --skill flatpak-sdk-extension-maintenance
 
 ```bash
 npx skills add razzeee/skills --skill glib-c-conventions
+```
+
+```bash
+npx skills add razzeee/skills --skill gnome-adwaita
 ```
 
 Or install all skills:

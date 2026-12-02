@@ -1,0 +1,24 @@
+---
+name: gnome-adwaita
+metadata:
+  author: razzeee
+  source: https://github.com/razzeee/skills/tree/main/gnome-adwaita
+description: Design, implement, and polish native GNOME interfaces with GTK 4 and libadwaita. Use for GNOME HIG decisions, GTK or Blueprint layouts, visual hierarchy, typography, adaptive navigation, preferences, accessibility, or screenshot-based critique of a running app.
+---
+
+# GNOME and Adwaita frontends
+
+Start with what the person opened the app to do. Design the smallest view in which they can finish that task. Give the content the most space, put the frequent action within reach, and disclose occasional controls where they are needed. For example, a reader needs the article, a way back to the library, and perhaps a bookmark action; it need not show the library, preferences, and every reading option at once.
+
+## From task to working window
+
+1. **Find the actual screen.** In an existing app, trace launch or activation to the window, UI template, actions, and data. For a visible change, capture the affected state before editing if comparison will help. Preserve its other entry points and use the project's language, binding, UI format (Blueprint, GtkBuilder XML, or code), and translation conventions.
+2. **Check the supported platform.** Read the project's minimum GTK/libadwaita versions, SDK/runtime, and binding feature gates. The [1.10 API reference](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/) is a lookup, not a minimum requirement. Check the `since` and `deprecated` entries for the specific class, property, or method. A widget available on the host may be missing in the target runtime. Find examples in the [widget gallery](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/widget-gallery.html), the [project docs](https://gnome.pages.gitlab.gnome.org/libadwaita/), or `demo/` in the [source mirror](https://github.com/GNOME/libadwaita) at a matching tag.
+3. **Compose around the content.** Decide what should catch the eye first and what the person should notice next. In a reader that might be the article title leading into a comfortable column of prose. For a small transfer queue, keep the files in one boxed `GtkListBox`. Give each row a symbolic icon on an equally sized circular background; put progress and Pause/Resume inside the active file's row so it stays easy to compare with its neighbors. Sketch the relationship at the narrowest size first, then decide what can sit alongside it. Use [layouts and navigation](references/layouts.md) for containers and breakpoints, and [controls and feedback](references/interaction.md) for inputs and states.
+4. **Build with the toolkit.** For a new window, a common starting composition is `AdwApplication` → `AdwApplicationWindow.content` → `AdwToolbarView`, with an `AdwHeaderBar` as a top bar and the main view as content. For transient feedback, wrap the view in `AdwToastOverlay`. Use the version-appropriate equivalent in older apps. Wire controls, menus, and accelerators for the same operation to the same action and enabled state. Follow [appearance, writing, and accessible input](references/presentation.md) when labeling or styling the result.
+5. **Exercise the task.** Launch through the app's normal entry point. Complete the task with representative data, including its reverse or failure path where relevant. Resize the same window and check that state and actions survive. Try keyboard-only use and the relevant appearance/accessibility settings.
+6. **Critique the running window.** [Capture the UI](references/screenshots.md) at its actual size. Can someone identify the current item, read the information needed to choose it, and find the next action? Check the contrast of small text used to search, compare, or act; it may be too faint even in a stock row. If a layout choice is unclear, compare the same task in a GNOME app. Refine the layout and recapture the same state. Show the resulting screenshot and say what you verified. For an inspection-only request, report findings without editing.
+
+For a polish pass, first try a stock composition: for example, an `AdwAvatar` as an `AdwActionRow` prefix, a short status subtitle, and an `AdwButtonRow` (1.6+) at the end of the group for “Add Device”. Keep application-specific artwork where it helps recognition. If a widget clips or logs a warning, check its documented child and sizing contract, inspect its live widget tree, and consult the warning site in the matching upstream source before compensating with CSS or fixed dimensions.
+
+The [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/) are the design authority. The linked references summarize decisions and point to the individual patterns. [GNOME design tools](https://developer.gnome.org/hig/resources.html) include Icon Library, Typography, GTK Inspector and Adwaita Demo (`adwaita-1-demo`); use the demo to see how a widget behaves before implementing a custom equivalent.
