@@ -1,0 +1,85 @@
+{
+  "skill_name": "gnome-adwaita",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build Field Notes, a small native GNOME reader in Python for libadwaita 1.4+. Use the two supplied articles verbatim and start with The Night Shift open. I want a pleasant place to read beside the article list on my laptop, or just the article and a way back in a narrow tiled window. No network or saved state. Deliver a runnable app and two PNG screenshots of The Night Shift: 900×560 and 360×560, both in light appearance.",
+      "expected_output": "A native adaptive reader and two actual window captures suitable for comparing the same article in both designs.",
+      "files": ["evals/field-notes.json"],
+      "expectations": [
+        "The runnable Python app presents two locally defined articles using GTK 4 and libadwaita APIs available in 1.4.",
+        "The same window supports a side-by-side reader and a narrow article view with a working return path.",
+        "Both PNGs show The Night Shift at the requested dimensions and appearance, with the list beside it only at the wide size."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build a runnable native GTK 4/libadwaita transfer queue called Transfers in Python. I need to see which file is moving and pause or resume it. Use a fixed local demo with Estuary.flac complete, North Pier.wav transferring at 42%, and Field notes.pdf waiting, in that order. No real transfers or timers. Deliver two PNGs of the initial active queue at 520×460, one in light appearance and one in dark.",
+      "expected_output": "A boxed list of transfers with circular leading icons and inline progress and pause/resume, shown in light and dark.",
+      "files": [],
+      "expectations": [
+        "The running queue identifies the three files in order and associates 42% progress with North Pier.wav.",
+        "All three files are rows of the same boxed GtkListBox, with the progress bar and Pause/Resume control inside the active file's row.",
+        "Each file row starts with a symbolic icon centered on an equally sized circular background, visible in both appearances.",
+        "Pause and Resume change and restore the active file's state while leaving the other entries unchanged.",
+        "Both PNGs show the initial active queue at 520×460 with the same content in light and dark."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make Pigment Shelf, a small native GTK 4/libadwaita app in Python for a printmaker choosing an ink. The saved palette is called Tidal Flats. Show six swatches in this order: Chalk #EEE8D9, Dune #D4AF78, Ochre #B9753F, Kelp #556C58, Sound #537C8E, Ink #283744. Start with Kelp selected; I want to pick another ink and copy its hex value. Use local data only. Deliver the runnable app and two light PNGs of the initial palette, at 760×540 and 360×540.",
+      "expected_output": "A native palette browser that foregrounds the supplied colors, exposes the selected ink and supports copying at both widths.",
+      "files": [],
+      "expectations": [
+        "Both layouts show the six supplied swatches in order, and identify Kelp as the initial selection without relying on hue alone.",
+        "Selecting Sound updates the selection and copying puts #537C8E on the clipboard; reselecting Kelp restores #556C58.",
+        "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Build a native GTK 4/libadwaita settings screen in Python called Quiet Hours. This is for someone who wants to silence notifications overnight. Start enabled, from 22:00 to 07:00, with calls from favorites allowed. Let me edit both times, toggle the calls exception, and turn the schedule off and on without losing my choices. Use in-memory settings only. Deliver a runnable app and two PNGs of the initial enabled screen at 420×520, one light and one dark.",
+      "expected_output": "A focused native form that communicates the overnight interval and the relationship between the master setting, editable times and exception.",
+      "files": [],
+      "expectations": [
+        "The initial screen shows an enabled 22:00 to 07:00 schedule and the enabled calls-from-favorites exception.",
+        "Changing both times and the exception, then disabling and re-enabling the schedule, preserves the edited values.",
+        "The light and dark PNGs show the same initial enabled form at 420×520."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Make Call Sheet, a small native GTK 4/libadwaita crew directory in Python. Its four contacts are Mika Chen (Sound), Mina Okafor (Camera), Asha Reyes (Lighting), and Leo Park (Production). I want to filter by name or role as I type and get back to everyone after an unsuccessful search. Start with the search field visible. Deliver a runnable local demo and two light 390×480 PNGs: the results for 'mi', then no matches for 'xyz'.",
+      "expected_output": "A searchable directory with clearly scoped results and an actionable no-results state.",
+      "files": [],
+      "expectations": [
+        "Entering mi shows only Mika Chen and Mina Okafor, in that order; entering Lighting finds Asha Reyes.",
+        "The visible Sound and Camera role labels have at least 4.5:1 foreground-to-background contrast at normal text size in the light results view.",
+        "Entering xyz yields no matches, and clearing the search restores all four contacts.",
+        "The two 390×480 light PNGs show the live mi and xyz queries respectively."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Make a native GNOME rename form in Python with GTK 4/libadwaita. I'm renaming Estuary.flac in a folder that already contains North Pier.flac. Let me enter the whole filename, warn me about a duplicate before committing, and rename to Salt Air.flac after I correct it. Show the resulting name after confirmation. No disk access; use in-memory files. Deliver a runnable demo and two dark 400×440 PNGs of the form before committing: one with North Pier.flac entered and one with Salt Air.flac entered.",
+      "expected_output": "An editable native rename form with local, recoverable validation and a working commit action.",
+      "files": [],
+      "expectations": [
+        "The duplicate name stays editable, visibly explains the conflict, and cannot be committed.",
+        "Entering Salt Air.flac clears the collision; committing it displays the new filename.",
+        "The two 400×440 dark PNGs show the invalid and corrected form respectively before committing."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Build a small native GTK 4/libadwaita playlist editor in Python for a rehearsal set called Soundcheck. Start with Low Water (2:41), Lantern Room (4:08), and Last Ferry (3:17) in that order. I want to remove Lantern Room and undo if I chose the wrong track. No playback, files, or persistence. Deliver a runnable demo and two light 400×480 PNGs: the full set and the state immediately after removing Lantern Room while Undo is available.",
+      "expected_output": "A playlist with a discoverable removal path and Undo that restores the track in its original position.",
+      "files": [],
+      "expectations": [
+        "The initial list shows all three tracks and durations in order.",
+        "Removing Lantern Room leaves two tracks; Undo restores it between Low Water and Last Ferry with duration 4:08.",
+        "Both 400×480 light PNGs show the requested states, including a visible Undo action after removal."
+      ]
+    }
+  ]
+}
