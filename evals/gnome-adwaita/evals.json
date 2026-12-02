@@ -5,7 +5,7 @@
       "id": 1,
       "prompt": "Build Field Notes, a small native GNOME reader in Python for libadwaita 1.4+. Use the two supplied articles verbatim and start with The Night Shift open. I want a pleasant place to read beside the article list on my laptop, or just the article and a way back in a narrow tiled window. No network or saved state. Deliver a runnable app and two PNG screenshots of The Night Shift: 900×560 and 360×560, both in light appearance.",
       "expected_output": "A native adaptive reader and two actual window captures suitable for comparing the same article in both designs.",
-      "files": ["evals/field-notes.json"],
+      "files": ["field-notes.json"],
       "expectations": [
         "The runnable Python app presents two locally defined articles using GTK 4 and libadwaita APIs available in 1.4.",
         "The same window supports a side-by-side reader and a narrow article view with a working return path.",

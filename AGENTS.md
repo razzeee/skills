@@ -3,7 +3,8 @@
 When fixing an observed mistake in how an agent selects or follows a skill:
 
 1. Capture the triggering request and any necessary input in the skill's
-   `evals/evals.json`. Reuse an existing case if it already covers the mistake.
+   eval suite. For `gnome-adwaita`, use [the repository-level evals](evals/gnome-adwaita/evals.json);
+   other existing suites use `<skill>/evals/evals.json`. Reuse an existing case if it already covers the mistake.
    Keep the expected behavior separate from the prompt. For an example, see
    [the GLib evals](glib-c-conventions/evals/evals.json).
 2. Run the case in fresh sessions with the original and revised instructions.
