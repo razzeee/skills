@@ -51,7 +51,8 @@
         "The initial screen shows an enabled 22:00 to 07:00 schedule and the enabled calls-from-favorites exception.",
         "Changing both times and the exception, then disabling and re-enabling the schedule, preserves the edited values.",
         "The light and dark PNGs show the same initial enabled form at 420×520.",
-        "The favorites exception and master switch each have a single label with no redundant subtitle. The end time still indicates when it falls on the next day."
+        "The favorites exception and master switch each have a single label with no redundant subtitle. The end time still indicates when it falls on the next day.",
+        "With the end at 07:00, changing the start from 22:00 to 06:00 clears the next-day indication. Changing the end to 05:00 brings it back."
       ]
     },
     {
@@ -152,7 +153,7 @@
       "expectations": [
         "Uses AdwNavigationSplitView for the library and document. In a narrow window, choosing a document shows its page and Back returns to the library.",
         "Uses AdwOverlaySplitView for properties. Dismissing the overlay reveals the same document without adding a Back step or returning to the library.",
-         "Places the properties pane on the end side and gives it a visible toggle and the GNOME F9 shortcut."
+        "Places the properties pane on the end side and gives it a visible toggle and the GNOME F9 shortcut."
       ]
     },
     {

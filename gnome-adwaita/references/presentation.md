@@ -4,7 +4,7 @@
 
 Use representative content, including long names. Give the primary content the most space or the strongest text style. Align values people need to compare. Put details beside the item they describe and leave more space between groups than within them. Align prose to the start and limit its line length.
 
-A heading can give the size of a collection. When position matters, show the position number beside each title in dimmer text. Update the numbers after removal or Undo. Leave unranked samples unnumbered.
+A heading can give the size of a collection. When position matters, show the position number beside each title in dimmer text. Update the numbers after removal or Undo. Omit decorative position numbers. Keep numbers people use to identify items, such as catalog numbers.
 
 In a settings row, let the title name the setting and the control show its value. Read those together before adding a subtitle. If another setting changes what that value means, show the missing context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
 
@@ -13,7 +13,7 @@ Check the [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimu
 ## Items and actions
 
 - In a compact list of file operations, use a file-type symbolic icon for each row prefix. Center the icons on equal circular backgrounds so the filenames line up. Check that the circles remain visible in light and dark appearances.
-- For a selected color, show a small round sample beside its name and value. Bind the sample, label and clipboard action to the same selection. Use `edit-copy-symbolic` for the copy button and name the value it copies for assistive technology.
+- For color comparisons, show each color as a plain sample beside its name. For the selected color, show a small round sample beside its name and value. Bind the sample, label and clipboard action to the same selection. Use `edit-copy-symbolic` for the copy button and name the value it copies for assistive technology.
 - When removing an entry from a collection, keep the underlying item and its entries in other collections. Use `user-trash-symbolic` on the row button and give it an accessible name that identifies the item. In an ordered collection, Undo restores the entry at its original position.
 - In a standalone form that acts on one file, identify the file above the field. A large, thin file outline in the theme foreground works without a colored badge. Center the pill-shaped primary button below the field when it is the only command there. A form anchored to an already visible item can use that context instead.
 
