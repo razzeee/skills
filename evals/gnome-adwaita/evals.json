@@ -83,7 +83,7 @@
         "The whole filename is editable in a boxed AdwEntryRow titled File Name in both states.",
         "Entering Salt Air.flac clears the error text and styling and enables Rename, without an availability message or success mark. Committing it displays the new filename.",
         "The two 400×440 dark PNGs show the invalid and corrected form respectively before committing.",
-        "Both states show a symbolic file-type icon from the theme or GNOME icon library in the theme's foreground color, with no colored badge. Verify the named or bundled asset in the source.",
+        "Both states show a large symbolic file-type icon from the theme or GNOME icon library in the theme's foreground color, with no colored badge. Verify the named or bundled asset in the source.",
         "The Rename pill button sits at the horizontal center of the form in both states."
       ]
     },
