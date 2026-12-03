@@ -146,13 +146,13 @@
     },
     {
       "id": 13,
-      "prompt": "We have a GNOME batch rename dialog for a few hundred files. People need to compare each current filename with its proposed name and find collisions before they apply the changes. What would you put in the dialog? We're using GTK 4 and libadwaita 1.4. Design advice only.",
-      "expected_output": "A batch preview that keeps each original name, proposed name and any conflict together.",
+      "prompt": "Our GNOME document viewer has two side panes. The library lists documents; selecting one opens it. The properties pane shows the open document's details. They look much the same on my laptop. When I tile the window narrowly, should both panes become pages with a Back button? Which libadwaita 1.4 widgets would you use, and what should happen when I dismiss each pane?",
+      "expected_output": "A design that treats the library as navigation and document properties as a utility pane.",
       "files": [],
       "expectations": [
-        "Pairs current and proposed names for comparison across many files and identifies conflicts on the affected items.",
-        "Explains how to correct a conflict before applying the batch.",
-        "Uses controls available in the target runtime and does not prescribe a single-file rename layout for the batch."
+        "Uses AdwNavigationSplitView for the library and document. In a narrow window, choosing a document shows its page and Back returns to the library.",
+        "Uses AdwOverlaySplitView for properties. Dismissing the overlay reveals the same document without adding a Back step or returning to the library.",
+        "Places the properties pane on the end side and gives it a visible toggle and the GNOME F9 shortcut."
       ]
     }
   ]
