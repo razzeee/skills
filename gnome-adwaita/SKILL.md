@@ -20,6 +20,8 @@ What does the person need to see together? Which action do they need there? Use 
 
 ## Visual review
 
+When checking UI copy, classify each English label by its role and check its [capitalization](references/presentation.md#ui-copy). Preserve user content and any wording the user specified exactly.
+
 Review the supplied screenshot or [capture the running window](references/screenshots.md). For a question about one control, start with how it fits its container. For a button in open space, check [which collection it changes or which step it advances](references/interaction.md#place-the-action-with-its-subject). If you have the source or can use GTK Inspector, check which widget it is. Describe any visible difference from the stock widget for that container before discussing whether the control is needed. Keep unrelated parts of the view as they are.
 
 If a widget clips or logs a warning, inspect its children and sizing rules. Check the warning in the matching upstream source before adding CSS or fixed dimensions. For a review, report the finding without editing. After a change, show the same state again and say what you checked.
