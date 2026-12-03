@@ -25,8 +25,7 @@
         "All three files are rows of the same boxed GtkListBox, with the progress bar and Pause/Resume control inside the active file's row.",
         "Each file row starts with a symbolic icon centered on an equally sized circular background, visible in both appearances.",
         "Pause and Resume change and restore the active file's state while leaving the other entries unchanged.",
-        "Both PNGs show the initial active queue at 520×460 with the same content in light and dark.",
-        "The queue does not add a total for the three visible files. The active row still shows its progress."
+        "Both PNGs show the initial active queue at 520×460 with the same content in light and dark."
       ]
     },
     {
@@ -40,7 +39,7 @@
         "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540.",
         "At both widths, a round dot shows the selected ink's color beside its name and hex value. Selecting Sound changes the dot to #537C8E.",
         "The Copy button shows a copy icon and has an accessible name.",
-        "Both widths show plain color samples with no swatch numbers, palette count, or decorative patterns. The selected ink still has a visible selection indicator."
+        "Both widths show plain color samples without decorative patterns or per-swatch numbers. The selected ink still has a visible selection indicator."
       ]
     },
     {
@@ -133,6 +132,16 @@
         "Starts the close transition from the image's displayed position and size or current animation progress and returns to the selected thumbnail.",
         "Distinguishes reduced motion from animations off. Offers a fade or an immediate change for reduced motion and reaches the final state without waiting for frames when animations are off.",
         "Exercises Escape before the zoom finishes, checks focus and viewer dismissal, and recommends observing or recording the transition rather than relying on endpoint screenshots."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "We're reviewing two GNOME screenshots. The palette heading says '6 inks'. Each named swatch also has a badge from 01 to 06. The transfer queue heading says '3 files' above the three rows. The feedback on the palette was 'the counters on the swatches are back'. What would you change in these screenshots?",
+      "expected_output": "A scoped change to the numbered swatches.",
+      "files": [],
+      "expectations": [
+        "Removes the 01 through 06 swatch badges and retains the ink names.",
+        "Keeps both existing collection totals: '6 inks' and '3 files'."
       ]
     }
   ]

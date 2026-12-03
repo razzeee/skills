@@ -8,7 +8,7 @@ Work in reading order. Give the primary content the strongest type role or the m
 
 Use artwork the collection supplies, such as album covers or photographs. For a text-only reader, use the article titles in the sidebar and the section label above the article. Invented illustrations beside those labels compete with the text. Keep the surrounding controls familiar. Use the same verb for an action and its feedback. Prefer a native transition that explains where the content went.
 
-Show numbers people use: track positions in a playlist, transfer progress, or the number of matches in a filtered directory. Omit totals for a short queue whose rows are all visible. In a palette, the ink names and colors identify the swatches. Leave off ordinal badges, a palette total, and decorative patterns that change how the sample color looks.
+A count in a heading tells people how many items the collection contains. Keep that count when removing decorative numbers from individual items. In a palette, use plain color samples and ink names. Number the swatches only if people refer to the inks by number.
 
 In a single-file form such as Rename, place a large symbolic icon above the filename. Draw a thin outline in the theme's foreground color, for example at 64 px, without a colored tile. Center the pill button below the field. Show validation feedback beside the field.
 
