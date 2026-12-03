@@ -4,7 +4,9 @@
 
 Use representative content, including long names. Give the primary content the most space or the strongest text style. Align values people need to compare. Put details beside the item they describe and leave more space between groups than within them. Align prose to the start and limit its line length.
 
-Use artwork when it helps people recognize an item. Use a subtitle when it adds information missing from the label and control. A heading can give the size of a collection; numbers on individual items are useful when they indicate order or identify an item.
+Use artwork when it helps people recognize an item. A heading can give the size of a collection; numbers on individual items are useful when they indicate order or identify an item.
+
+In a settings row, let the title name the setting and the control show its value. Read those together before adding a subtitle. If another setting changes what that value means, show the missing context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
 
 Check the [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of text people need to search, compare or act on. Measure against its rendered background, including opacity. Aim for at least 4.5:1 for normal text and 3:1 for large text. If a stock subtitle is too faint, use a theme-aware body label and distinguish the title by weight.
 
