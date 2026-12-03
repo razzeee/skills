@@ -179,6 +179,18 @@
         "Uses AdwToolbarView as the AdwApplicationWindow content with AdwHeaderBar as a top bar and the main view as the toolbar view's content.",
         "Uses AdwButtonRow for Add Location as the last row in the group."
       ]
+    },
+    {
+      "id": 16,
+      "prompt": "These are the Files and first-time pairing screens from Panda Drive on GNOME (libadwaita 1.6+). The controls work, but Add a File… and Show Pairing Code still feel out of place. What would you change on each screen and how would you check it? Review only.",
+      "expected_output": "A placement and behavior recommendation grounded in each full window, with testable collection states and a clear first step for pairing.",
+      "files": ["synced-files.png", "pair-devices.png"],
+      "expectations": [
+        "Puts Add a File… in an AdwButtonRow at the end of the same boxed list as the files; distinguishes the command from opening a file row.",
+        "Accounts for a genuinely empty collection and a filter with no matches; the command is not a matching file and clearing the query restores the file rows.",
+        "Recognizes that Show Pairing Code is already visually emphasized. Groups the local device, the instruction to scan on the phone and the primary action, rather than only adding a style class.",
+        "Leaves the camera-free method visible as a secondary route and checks that it remains usable at narrow width."
+      ]
     }
   ]
 }

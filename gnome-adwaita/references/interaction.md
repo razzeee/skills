@@ -5,8 +5,8 @@
 | Decision | Control |
 | --- | --- |
 | Group related settings in a boxed list | Start with the [predefined rows](https://developer.gnome.org/hig/patterns/containers/boxed-lists.html#predefined-list-rows) in an `AdwPreferencesGroup` or boxed `GtkListBox`. Their labels and controls line up with neighboring rows. |
-| Perform a command | [Button](https://developer.gnome.org/hig/patterns/controls/buttons.html) with a concrete verb (“Export”) or a familiar symbolic icon. Make unavailable actions insensitive. Reserve `suggested-action` for a clear primary commitment and `destructive-action` for a consequential confirmation. |
-| Perform a command at the end of a boxed group | On libadwaita 1.6 or later, add an `AdwButtonRow` as the last row. |
+| Perform a command | [Button](https://developer.gnome.org/hig/patterns/controls/buttons.html) with a concrete verb (“Export”) or a familiar symbolic icon. Make unavailable actions insensitive. Use `destructive-action` for a consequential confirmation. |
+| Perform a command at the end of a boxed group | Use an [`AdwButtonRow`](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.6/class.ButtonRow.html) on libadwaita 1.6 or later. |
 | Choose an infrequent command | [Menu](https://developer.gnome.org/hig/patterns/controls/menus.html): primary for window/app actions, secondary for a view or item, context menu for actions on the target. Group related items; expose essential actions without requiring right-click. Use `GMenuModel` and named actions; stateful items reflect the actual setting. |
 | Reveal related controls in place | In a boxed form, use [`AdwExpanderRow`](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/class.ExpanderRow.html). Its chevron sits at the trailing edge, and its child rows open inside the box. Use [`GtkExpander`](https://docs.gtk.org/gtk4/class.Expander.html) for a single inline child outside a list. |
 | Enable a feature immediately | Label the [switch](https://developer.gnome.org/hig/patterns/controls/switches.html) with a noun like "Notifications". In a boxed list, use `AdwSwitchRow` on libadwaita 1.4 or later. On older versions, add a `GtkSwitch` as an `AdwActionRow` suffix and set the row's `activatable-widget` to the switch. For an independent option or a mixed selection, use a positively labeled [checkbox](https://developer.gnome.org/hig/patterns/controls/checkboxes.html). |
@@ -14,6 +14,14 @@
 | Enter a name, value, or secret | Use a [text field](https://developer.gnome.org/hig/patterns/controls/text-fields.html); the boxed variants are `AdwEntryRow` and `AdwPasswordEntryRow` (1.2+). Keep the purpose clear after the placeholder disappears. Give actionable feedback at the field; preserve input on validation failure. |
 | Adjust a quantity | Use a [slider](https://developer.gnome.org/hig/patterns/controls/sliders.html) (`GtkScale`) for relative adjustments within a range. Use a [spin button](https://developer.gnome.org/hig/patterns/controls/spin-buttons.html) for an exact value and label its units. For one numeric setting in a boxed list, use `AdwSpinRow` on libadwaita 1.4 or later. |
 | Control immersive media | Use [overlaid controls](https://developer.gnome.org/hig/patterns/controls/overlaid.html) with the `osd` style when they won't obscure the task. Reveal on pointer movement, touch and keyboard use; don't hide controls while someone is operating them. |
+
+## Place the action with its subject
+
+**Adding to a collection.** If the items form a short [editable boxed list](https://developer.gnome.org/hig/patterns/containers/boxed-lists.html#editable-lists), try Add as its final row, inside the same outline. [Settings’ input sources](https://github.com/GNOME/gnome-control-center/blob/13c4cb16391be13a19559d3b91ec1c2380d0d412/panels/keyboard/cc-input-list-box.blp#L5-L23) uses a plus and a verb for the command. Keep the filename, navigation arrow and Open behavior on the item rows. In a long list, a header action can be easier to reach than the end.
+
+Filter and count the **items**. Keep the command out of search results and out of the item activation handler. Try adding the first item, opening a single filtered match, then searching for something absent and clearing the query. A visible Add row must not suppress the no-matches message or suggest that adding a file clears the filter.
+
+**Advancing a setup step.** Read the page in order: what am I setting up, what do I do here, and what happens on the other device or in the next step? Group the subject, a short instruction and one `suggested-action` button together. A centered pill works in open space, as in [Settings’ fingerprint setup](https://github.com/GNOME/gnome-control-center/blob/13c4cb16391be13a19559d3b91ec1c2380d0d412/panels/system/users/cc-fingerprint-dialog.blp#L43-L62). Give an alternate method its own plainly labeled entry below. Check the relationship at narrow width and with the alternative open: color alone cannot tell someone whose code they will show or where to scan it.
 
 ## Match feedback to its lifetime
 
