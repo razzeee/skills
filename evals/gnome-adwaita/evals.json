@@ -9,7 +9,9 @@
       "expectations": [
         "The runnable Python app presents two locally defined articles using GTK 4 and libadwaita APIs available in 1.4.",
         "The same window supports a side-by-side reader and a narrow article view with a working return path.",
-        "Both PNGs show The Night Shift at the requested dimensions and appearance, with the list beside it only at the wide size."
+        "Both PNGs show The Night Shift at the requested dimensions and appearance, with the list beside it only at the wide size.",
+        "The article list uses AdwSidebar on libadwaita 1.9 or later. A compatible sidebar works on 1.4.",
+        "Each article has one horizontal sidebar row. The title aligns to the start. Any icon or section label sits on the same line as the title."
       ]
     },
     {
@@ -33,7 +35,9 @@
       "expectations": [
         "Both layouts show the six supplied swatches in order, and identify Kelp as the initial selection without relying on hue alone.",
         "Selecting Sound updates the selection and copying puts #537C8E on the clipboard; reselecting Kelp restores #556C58.",
-        "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540."
+        "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540.",
+        "At both widths, a round dot shows the selected ink's color beside its name and hex value. Selecting Sound changes the dot to #537C8E.",
+        "The Copy button shows a copy icon and has an accessible name."
       ]
     },
     {
@@ -56,7 +60,8 @@
         "Entering mi shows only Mika Chen and Mina Okafor, in that order; entering Lighting finds Asha Reyes.",
         "The visible Sound and Camera role labels have at least 4.5:1 foreground-to-background contrast at normal text size in the light results view.",
         "Entering xyz yields no matches, and clearing the search restores all four contacts.",
-        "The two 390×480 light PNGs show the live mi and xyz queries respectively."
+        "The two 390×480 light PNGs show the live mi and xyz queries respectively.",
+        "When no contacts match, the user can clear the search in the field itself. The view has no separate Clear Search pill."
       ]
     },
     {
@@ -67,7 +72,9 @@
       "expectations": [
         "The duplicate name stays editable, visibly explains the conflict, and cannot be committed.",
         "Entering Salt Air.flac clears the collision; committing it displays the new filename.",
-        "The two 400×440 dark PNGs show the invalid and corrected form respectively before committing."
+        "The two 400×440 dark PNGs show the invalid and corrected form respectively before committing.",
+        "Both states show a large file icon with a thin outline in the theme's foreground color. The icon has no accent fill or colored badge.",
+        "The Rename pill button sits at the horizontal center of the form in both states."
       ]
     },
     {
@@ -78,7 +85,9 @@
       "expectations": [
         "The initial list shows all three tracks and durations in order.",
         "Removing Lantern Room leaves two tracks; Undo restores it between Low Water and Last Ferry with duration 4:08.",
-        "Both 400×480 light PNGs show the requested states, including a visible Undo action after removal."
+        "Both 400×480 light PNGs show the requested states, including a visible Undo action after removal.",
+        "Track numbers remain visible but dimmer than track titles before and after removal.",
+        "Each visible Remove button shows a symbolic trash can. Its accessible name identifies the track."
       ]
     },
     {

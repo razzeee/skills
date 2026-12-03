@@ -8,6 +8,8 @@ Work in reading order. Give the primary content the strongest type role or the m
 
 Let one detail carry the character: artwork from the collection, the rhythm of a track list, or the proportions of a reading column. Keep the surrounding controls familiar. Use the same verb from the initiating action through its feedback. Prefer a native transition that explains where the content went over motion added just to make a screen feel lively.
 
+In a single-file form such as Rename, place a large symbolic icon above the filename. Draw a thin outline in the theme's foreground color, for example at 64 px, without a colored tile. Center the pill button below the field. Show validation feedback beside the field.
+
 Secondary text can still carry the answer. If someone searches a directory by role, “Sound” matters as much as the person's name. Check [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) against the actual row background, accounting for opacity: aim for at least 4.5:1 for normal text and 3:1 for large text. If a stock subtitle is too faint, use a theme-aware body label and distinguish the name by weight. Check the rendered result again.
 
 ## Toolkit choices
