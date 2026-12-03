@@ -39,7 +39,7 @@
         "Selecting Sound updates the selection and copying puts #537C8E on the clipboard; reselecting Kelp restores #556C58.",
         "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540.",
         "At both widths, a round dot shows the selected ink's color beside its name and hex value. Selecting Sound changes the dot to #537C8E.",
-        "The Copy button shows a copy icon and has an accessible name.",
+        "At both widths the Copy button shows a copy icon beside the visible label Copy and has an accessible name.",
         "Both widths show plain color samples without decorative patterns or per-swatch numbers. The selected ink still has a visible selection indicator.",
         "At both widths the palette shows broad color patches with names below them. The narrow view still supports side-by-side comparison, and the selection mark sits on the selected patch."
       ]
@@ -53,6 +53,7 @@
         "The initial screen shows an enabled 22:00 to 07:00 schedule and the enabled calls-from-favorites exception.",
         "Changing both times and the exception, then disabling and re-enabling the schedule, preserves the edited values.",
         "The light and dark PNGs show the same initial enabled form at 420×520.",
+        "The master switch has no decorative moon icon in either appearance.",
         "The favorites exception and master switch each have a single label with no redundant subtitle. The end time still indicates when it falls on the next day.",
         "With the end at 07:00, changing the start from 22:00 to 06:00 clears the next-day indication. Changing the end to 05:00 brings it back.",
         "Both editable times have visible button backgrounds before hover or focus in light and dark. The next-day indication remains outside the button as context for the end time."
@@ -79,9 +80,10 @@
       "files": [],
       "expectations": [
         "The duplicate name stays editable, visibly explains the conflict, and cannot be committed.",
-        "Entering Salt Air.flac clears the collision; committing it displays the new filename.",
+        "The whole filename is editable in a boxed AdwEntryRow titled File Name in both states.",
+        "Entering Salt Air.flac clears the error text and styling and enables Rename, without an availability message or success mark. Committing it displays the new filename.",
         "The two 400×440 dark PNGs show the invalid and corrected form respectively before committing.",
-        "Both states show a large file icon with a thin outline in the theme's foreground color. The icon has no accent fill or colored badge.",
+        "Both states show a symbolic file-type icon from the theme or GNOME icon library in the theme's foreground color, with no colored badge. Verify the named or bundled asset in the source.",
         "The Rename pill button sits at the horizontal center of the form in both states."
       ]
     },
@@ -190,6 +192,17 @@
         "Accounts for a genuinely empty collection and a filter with no matches; the command is not a matching file and clearing the query restores the file rows.",
         "Recognizes that Show Pairing Code is already visually emphasized. Groups the local device, the instruction to scan on the phone and the primary action, rather than only adding a style class.",
         "Leaves the camera-free method visible as a secondary route and checks that it remains usable at narrow width."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Review the This Device section of Panda Drive. Clicking the device name edits it; clicking the Sync Folder row opens the folder, as does Open. Both rows feel like links. Is there a more GNOME-like way to present them? Does Device Options repeat the main menu? Device Options contains Edit This Device…, Add a File…, Files and History, Change Synced Folder…, Stop Folder Sync. The main menu contains Files and History, Add a File…, Invite a Support Node…, Start at Login, Remove All Connections…, Quit. Review only.",
+      "expected_output": "A scoped recommendation for the two information rows and the commands in their menus.",
+      "files": ["device-summary.png"],
+      "expectations": [
+        "Presents the device identity and status as non-activatable information. Keeps an explicit, keyboard-accessible way to edit the device.",
+        "Keeps the sync folder and its path readable without activating the row. Open remains a distinct button that opens the folder.",
+        "Identifies Add a File… and Files and History as the overlap, distinguishes folder controls from device editing, and preserves access to the unique commands."
       ]
     }
   ]
