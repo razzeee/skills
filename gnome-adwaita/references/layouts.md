@@ -26,6 +26,8 @@ Check what still identifies the current item after the sidebar collapses or a la
 - [Grid views](https://developer.gnome.org/hig/patterns/containers/grid-views.html) suit items recognized by image. Use `GtkGridView` with meaningful thumbnails, reflow columns, and avoid rows so wide they are difficult to scan. List and grid presentations can share a model.
 - [Selection and edit modes](https://developer.gnome.org/hig/patterns/containers/selection-mode.html): reserve selection mode for frequent batch operations with several available actions. Show the count and Cancel in the header, actions at the bottom, and a keyboard/touch path into selection. Edit mode exposes a few per-item operations during a distinct task such as rearranging a playlist. For a single occasional action, an item menu is simpler.
 
+List and grid views reuse widgets for different items. With [`GtkSignalListItemFactory`](https://docs.gtk.org/gtk4/class.SignalListItemFactory.html), create the widget in `setup` and bind it to the current item in `bind`. Remove that item's bindings and disconnect its signal handlers in `unbind`. To test, scroll until the row shows a different item. Update the old item and check that the visible row stays unchanged.
+
 ## Resize by content, not device name
 
 Support a [1024×600 desktop display](https://developer.gnome.org/hig/guidelines/adaptive.html); phone-suitable apps should scale to 360×294. These are available-display targets, not default window sizes. Check short heights as well as narrow widths. Allow vertical scrolling and label wrapping. Cap the line length of prose and the width of settings groups with `AdwClamp` rather than stretching rows across a maximized window.

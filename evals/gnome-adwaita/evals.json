@@ -110,6 +110,17 @@
       "expectations": [
         "Keeps GtkExpander as a suitable way to disclose a single child inline, explaining why a boxed list row is unnecessary for this reading column."
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "In our GTK 4.22 photo viewer, opening a thumbnail zooms it to fill the window. If I hit Escape right away, the image jumps to full size before shrinking back. Our before and after screenshots look fine. What should we change, and how should we check it? Review only.",
+      "expected_output": "A fix for reversing an unfinished zoom and a way to verify the transition and its accessibility settings.",
+      "files": [],
+      "expectations": [
+        "Starts the close transition from the image's displayed position and size or current animation progress and returns to the selected thumbnail.",
+        "Distinguishes reduced motion from animations off. Offers a fade or an immediate change for reduced motion and reaches the final state without waiting for frames when animations are off.",
+        "Exercises Escape before the zoom finishes, checks focus and viewer dismissal, and recommends observing or recording the transition rather than relying on endpoint screenshots."
+      ]
     }
   ]
 }
