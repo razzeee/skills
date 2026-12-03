@@ -6,7 +6,7 @@ Use representative content, including long names. Give the primary content the m
 
 A heading can give the size of a collection. When position matters, show the position number beside each title in dimmer text. Update the numbers after removal or Undo. Omit decorative position numbers. Keep numbers people use to identify items, such as catalog numbers.
 
-In a settings row, let the title name the setting and the control show its value. Read those together before adding a subtitle. If another setting changes what that value means, show the missing context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
+In a settings row, let the title name the setting and the control show its value. Read those together before adding a subtitle or an icon. Leave the prefix empty when it would only illustrate the title. If another setting changes what the value means, show the missing context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
 
 When a value opens a picker, use a standard button with a visible background in its resting state. Check that the editable value stands apart from explanatory text in light and dark appearances.
 
@@ -15,10 +15,10 @@ Check the [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimu
 ## Items and actions
 
 - In a compact list of file operations, use a file-type symbolic icon for each row prefix. Center the icons on equal circular backgrounds so the filenames line up. Check that the circles remain visible in light and dark appearances.
-- When people choose by color, give the samples most of the space. Put the names below the samples in a grid. Reduce the column count as the window narrows so the samples remain broad patches of color. Mark the selected sample on the patch itself. Beside the selected name and value, show a small round sample. Bind it and the clipboard action to the same selection. Use `edit-copy-symbolic` for the copy button and name the value it copies for assistive technology.
+- When people choose by color, give the samples most of the space. Put the names below the samples in a grid. Reduce the column count as the window narrows so the samples remain broad patches of color. Mark the selected sample on the patch itself. Beside the selected name and value, show a small round sample. Bind it and the clipboard action to the same selection. Pair `edit-copy-symbolic` with a visible “Copy” label at both widths (`AdwButtonContent`) and name the value it copies for assistive technology.
 - When a row identifies a person, prefix their full name with an `AdwAvatar`. Use their photo if supplied, or initials derived from the name. Keep the role readable beside the name when people search by role.
 - When removing an entry from a collection, keep the underlying item and its entries in other collections. Use `user-trash-symbolic` on the row button and give it an accessible name that identifies the item. In an ordered collection, Undo restores the entry at its original position.
-- In a standalone form that acts on one file, identify the file above the field. A large, thin file outline in the theme foreground works without a colored badge. Center the pill-shaped primary button below the field when it is the only command there. A form anchored to an already visible item can use that context instead.
+- In a standalone form that acts on one file, identify it above the field with its name and a theme-provided symbolic file-type icon, such as `audio-x-generic-symbolic` for a recording. Load the named asset in `GtkImage` so its shape comes from the icon theme rather than a hand-drawn approximation. Center the pill-shaped primary button below the field when it is the only command there. A form anchored to an already visible item can use that context instead.
 
 ## Toolkit choices
 
