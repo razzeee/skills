@@ -1,18 +1,24 @@
 # Appearance, writing, and accessible input
 
-## Give the screen a point of view
+## Reading order
 
-Start with representative content, including an awkwardly long title or name. A photo contact sheet needs recognizable thumbnails; a reading view needs an inviting first paragraph; a recording queue needs its active item to stand out among its neighbors. Let that difference drive the composition. Often the best choice for an administrative screen is a particularly legible list.
+Use representative content, including long names. Give the primary content the most space or the strongest text style. Align values people need to compare. Put details beside the item they describe and leave more space between groups than within them. Align prose to the start and limit its line length.
 
-Work in reading order. Give the primary content the strongest type role or the most space, with metadata close to what it describes. Align items people compare to a common edge. Keep spacing within a group tighter than spacing between groups. Reserve centered text for short messages; align longer prose to the start and clamp its measure before lines become tiring. An extra subtitle, divider, badge, or boxed group should communicate a distinction the layout doesn't already convey.
+A heading can give the size of a collection. When position matters, show the position number beside each title in dimmer text. Update the numbers after removal or Undo. Omit decorative position numbers. Keep numbers people use to identify items, such as catalog numbers.
 
-Use artwork the collection supplies, such as album covers or photographs. For a text-only reader, use the article titles in the sidebar and the section label above the article. Invented illustrations beside those labels compete with the text. Keep the surrounding controls familiar. Use the same verb for an action and its feedback. Prefer a native transition that explains where the content went.
+In a settings row, let the title name the setting and the control show its value. Read those together before adding a subtitle. If another setting changes what that value means, show the missing context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
 
-A count in a heading tells people how many items the collection contains. Keep that count when removing decorative numbers from individual items. In a palette, use plain color samples and ink names. Number the swatches only if people refer to the inks by number.
+When a value opens a picker, use a standard button with a visible background in its resting state. Check that the editable value stands apart from explanatory text in light and dark appearances.
 
-In a single-file form such as Rename, place a large symbolic icon above the filename. Draw a thin outline in the theme's foreground color, for example at 64 px, without a colored tile. Center the pill button below the field. Show validation feedback beside the field.
+Check the [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of text people need to search, compare or act on. Measure against its rendered background, including opacity. Aim for at least 4.5:1 for normal text and 3:1 for large text. If a stock subtitle is too faint, use a theme-aware body label and distinguish the title by weight.
 
-Secondary text can still carry the answer. If someone searches a directory by role, “Sound” matters as much as the person's name. Check [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) against the actual row background, accounting for opacity: aim for at least 4.5:1 for normal text and 3:1 for large text. If a stock subtitle is too faint, use a theme-aware body label and distinguish the name by weight. Check the rendered result again.
+## Items and actions
+
+- In a compact list of file operations, use a file-type symbolic icon for each row prefix. Center the icons on equal circular backgrounds so the filenames line up. Check that the circles remain visible in light and dark appearances.
+- When people choose by color, give the samples most of the space. Put the names below the samples in a grid. Reduce the column count as the window narrows so the samples remain broad patches of color. Mark the selected sample on the patch itself. Beside the selected name and value, show a small round sample. Bind it and the clipboard action to the same selection. Use `edit-copy-symbolic` for the copy button and name the value it copies for assistive technology.
+- When a row identifies a person, prefix their full name with an `AdwAvatar`. Use their photo if supplied, or initials derived from the name. Keep the role readable beside the name when people search by role.
+- When removing an entry from a collection, keep the underlying item and its entries in other collections. Use `user-trash-symbolic` on the row button and give it an accessible name that identifies the item. In an ordered collection, Undo restores the entry at its original position.
+- In a standalone form that acts on one file, identify the file above the field. A large, thin file outline in the theme foreground works without a colored badge. Center the pill-shaped primary button below the field when it is the only command there. A form anchored to an already visible item can use that context instead.
 
 ## Toolkit choices
 

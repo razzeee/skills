@@ -6,6 +6,7 @@
 | --- | --- |
 | Group related settings in a boxed list | Start with the [predefined rows](https://developer.gnome.org/hig/patterns/containers/boxed-lists.html#predefined-list-rows) in an `AdwPreferencesGroup` or boxed `GtkListBox`. Their labels and controls line up with neighboring rows. |
 | Perform a command | [Button](https://developer.gnome.org/hig/patterns/controls/buttons.html) with a concrete verb (“Export”) or a familiar symbolic icon. Make unavailable actions insensitive. Reserve `suggested-action` for a clear primary commitment and `destructive-action` for a consequential confirmation. |
+| Perform a command at the end of a boxed group | On libadwaita 1.6 or later, add an `AdwButtonRow` as the last row. |
 | Choose an infrequent command | [Menu](https://developer.gnome.org/hig/patterns/controls/menus.html): primary for window/app actions, secondary for a view or item, context menu for actions on the target. Group related items; expose essential actions without requiring right-click. Use `GMenuModel` and named actions; stateful items reflect the actual setting. |
 | Reveal related controls in place | In a boxed form, use [`AdwExpanderRow`](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/class.ExpanderRow.html). Its chevron sits at the trailing edge, and its child rows open inside the box. Use [`GtkExpander`](https://docs.gtk.org/gtk4/class.Expander.html) for a single inline child outside a list. |
 | Enable a feature immediately | Label the [switch](https://developer.gnome.org/hig/patterns/controls/switches.html) with a noun like "Notifications". In a boxed list, use `AdwSwitchRow` on libadwaita 1.4 or later. On older versions, add a `GtkSwitch` as an `AdwActionRow` suffix and set the row's `activatable-widget` to the switch. For an independent option or a mixed selection, use a positively labeled [checkbox](https://developer.gnome.org/hig/patterns/controls/checkboxes.html). |
@@ -15,12 +16,6 @@
 | Control immersive media | Use [overlaid controls](https://developer.gnome.org/hig/patterns/controls/overlaid.html) with the `osd` style when they won't obscure the task. Reveal on pointer movement, touch and keyboard use; don't hide controls while someone is operating them. |
 
 ## Match feedback to its lifetime
-
-Use a subtitle for information the title and control do not give. A file copy may need its destination as well as a percentage. An overnight schedule can say "07:00 next day" when the end time crosses midnight. Update that text when the times change. A switch labeled "Allow Calls from Favorites" needs no subtitle. Keep the master switch on one line if the schedule is already visible below it.
-
-In a palette, show a small round dot beside the selected color's name and hex value. Give the Copy button the `edit-copy-symbolic` icon and an accessible name such as "Copy hex value". When the user selects another color, update the dot, the text and the value the button copies.
-
-In a playlist, dim the track numbers so the titles stand out. Give each Remove button the `user-trash-symbolic` icon and an accessible name such as "Remove Lantern Room". The button removes the track from the playlist and keeps the file on disk.
 
 - **Empty views.** Use `AdwStatusPage` for a [placeholder](https://developer.gnome.org/hig/patterns/feedback/placeholders.html). An empty collection on first launch can show an illustration and an action such as "Open Folder…". When a search finds no matches, keep the `GtkSearchEntry` visible so the user can edit the query or clear it with the built-in icon. Omit the separate Clear Search pill. If the collection failed to load, explain the error and offer Retry only if another attempt can help.
 - **Something just happened here:** show an [in-window toast](https://developer.gnome.org/hig/patterns/feedback/toasts.html) (`AdwToast` in an `AdwToastOverlay`), optionally with a single useful action. Prefer a working Undo for a reversible deletion; make sure it restores the item and the view. A transient toast cannot be the only indication of an ongoing problem.
