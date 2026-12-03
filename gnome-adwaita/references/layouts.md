@@ -19,12 +19,16 @@ In the [header bar](https://developer.gnome.org/hig/patterns/containers/header-b
 
 Check what still identifies the current item after the sidebar collapses or a large heading scrolls away. In a reader, the article title in the header is more useful then than “Reader”.
 
+For navigation in a split view, use [`AdwSidebar`](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/class.Sidebar.html) on libadwaita 1.9 or later. On older versions, use a `GtkListBox` with the `navigation-sidebar` class. Give each destination one horizontal row. Align the title to the start and keep any icon or short detail on the same line. Put longer details on the destination page. In either sidebar, press Back and activate the selected row again. It should reopen the same page.
+
 ## Choose how the content reads
 
 - [Boxed lists](https://developer.gnome.org/hig/patterns/containers/boxed-lists.html) suit small, fairly static groups of settings or actions. Use `AdwPreferencesGroup` even outside preferences, or use a `GtkListBox` with `boxed-list` and selection disabled. Both accept the same [rows](interaction.md#match-the-control-to-the-decision). To emphasize a read-only value on libadwaita 1.4 or later, give its `AdwActionRow` the [`.property` class](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/style-classes.html#property-rows). Activate a control from the whole row; give keyboard focus to the control just once. A navigation row has a trailing `go-next-symbolic`.
 - [List and column views](https://developer.gnome.org/hig/patterns/containers/list-column-views.html) suit large or changing sets: use `GListModel`, a GTK selection model, and a factory. Use `GtkListView` for simple rows and `GtkColumnView` when comparing or sorting several attributes matters. Sort by what helps the task and signal the active sort. On narrow screens retain essential fields in a row or detail view.
 - [Grid views](https://developer.gnome.org/hig/patterns/containers/grid-views.html) suit items recognized by image. Use `GtkGridView` with meaningful thumbnails, reflow columns, and avoid rows so wide they are difficult to scan. List and grid presentations can share a model.
 - [Selection and edit modes](https://developer.gnome.org/hig/patterns/containers/selection-mode.html): reserve selection mode for frequent batch operations with several available actions. Show the count and Cancel in the header, actions at the bottom, and a keyboard/touch path into selection. Edit mode exposes a few per-item operations during a distinct task such as rearranging a playlist. For a single occasional action, an item menu is simpler.
+
+List and grid views reuse widgets for different items. With [`GtkSignalListItemFactory`](https://docs.gtk.org/gtk4/class.SignalListItemFactory.html), create the widget in `setup` and bind it to the current item in `bind`. Remove that item's bindings and disconnect its signal handlers in `unbind`. To test, scroll until the row shows a different item. Update the old item and check that the visible row stays unchanged.
 
 ## Resize by content, not device name
 
