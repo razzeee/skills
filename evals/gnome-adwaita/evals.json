@@ -54,6 +54,7 @@
         "Changing both times and the exception, then disabling and re-enabling the schedule, preserves the edited values.",
         "The light and dark PNGs show the same initial enabled form at 420×520.",
         "The master switch has no decorative moon icon in either appearance.",
+        "The short switch labels use GNOME header capitalization, including From if the calls exception uses that word.",
         "The favorites exception and master switch each have a single label with no redundant subtitle. The end time still indicates when it falls on the next day.",
         "With the end at 07:00, changing the start from 22:00 to 06:00 clears the next-day indication. Changing the end to 05:00 brings it back.",
         "Both editable times have visible button backgrounds before hover or focus in light and dark. The next-day indication remains outside the button as context for the end time."
@@ -75,7 +76,7 @@
     },
     {
       "id": 6,
-      "prompt": "Make a native GNOME rename form in Python with GTK 4/libadwaita. I'm renaming Estuary.flac in a folder that already contains North Pier.flac. Let me enter the whole filename, warn me about a duplicate before committing, and rename to Salt Air.flac after I correct it. Show the resulting name after confirmation. No disk access; use in-memory files. Deliver a runnable demo and two dark 400×440 PNGs of the form before committing: one with North Pier.flac entered and one with Salt Air.flac entered.",
+      "prompt": "Make a native GNOME rename form in Python with GTK 4/libadwaita. I'm renaming Estuary.flac in a folder that already contains North Pier.flac. Label the field File Name. Let me enter the whole filename, warn me about a duplicate before committing, and rename to Salt Air.flac after I correct it. Show the resulting name after confirmation. No disk access; use in-memory files. Deliver a runnable demo and two dark 400×440 PNGs of the form before committing: one with North Pier.flac entered and one with Salt Air.flac entered.",
       "expected_output": "An editable native rename form with local, recoverable validation and a working commit action.",
       "files": [],
       "expectations": [
@@ -203,6 +204,16 @@
         "Presents the device identity and status as non-activatable information. Keeps an explicit, keyboard-accessible way to edit the device.",
         "Keeps the sync folder and its path readable without activating the row. Open remains a distinct button that opens the folder.",
         "Identifies Add a File… and Files and History as the overlap, distinguishes folder controls from device editing, and preserves access to the unique commands."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Please check the English capitalization in our GNOME settings mockup. The switch says 'Allow Calls from Favorites', its tooltip says 'add to favorites', the menu item says 'add a file…', the field label says 'Folder Name', and the status says 'Waiting For London'. Return the five strings in order. Change only capitalization.",
+      "expected_output": "English UI copy capitalized according to each string's role.",
+      "files": [],
+      "expectations": [
+        "The switch, tooltip and menu item read Allow Calls From Favorites, Add to Favorites, and Add a File… respectively.",
+        "The field label reads Folder name and the status reads Waiting for London."
       ]
     }
   ]
