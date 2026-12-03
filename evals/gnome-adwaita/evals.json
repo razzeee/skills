@@ -152,7 +152,27 @@
       "expectations": [
         "Uses AdwNavigationSplitView for the library and document. In a narrow window, choosing a document shows its page and Back returns to the library.",
         "Uses AdwOverlaySplitView for properties. Dismissing the overlay reveals the same document without adding a Back step or returning to the library.",
-        "Places the properties pane on the end side and gives it a visible toggle and the GNOME F9 shortcut."
+         "Places the properties pane on the end side and gives it a visible toggle and the GNOME F9 shortcut."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Our GNOME document organizer lets me collect files into reading lists. Two documents in my list are both named Report.pdf, one in Budget and one in Fieldwork. Neither has a thumbnail. The Budget report is also on a colleague's shared list. How should the sidebar show these entries, and what should Remove from This List and Undo do? Review only.",
+      "expected_output": "A sidebar that distinguishes the documents and an action that removes only the chosen list entry.",
+      "files": [],
+      "expectations": [
+        "Distinguishes the two Report.pdf entries in the sidebar with their folder names or equivalent identifying text.",
+        "Removing the Budget report leaves its file and the colleague's list entry intact. Undo restores the original entry at its previous position."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "I'm building a GNOME window for saved locations on libadwaita 1.6. I want a standard header above the content and an Add Location command as the last row in the boxed group. Which widgets would you put where? Review only.",
+      "expected_output": "A primary window and boxed group built with stock libadwaita widgets supported in 1.6.",
+      "files": [],
+      "expectations": [
+        "Uses AdwToolbarView as the AdwApplicationWindow content with AdwHeaderBar as a top bar and the main view as the toolbar view's content.",
+        "Uses AdwButtonRow for Add Location as the last row in the group."
       ]
     }
   ]

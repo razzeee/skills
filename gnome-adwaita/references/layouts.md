@@ -15,13 +15,15 @@ Use the [design principles](https://developer.gnome.org/hig/principles.html) to 
 
 Use [independent resizable primary windows](https://developer.gnome.org/hig/patterns/containers/windows.html) for independent work. Keep the main task in the window; parent secondary surfaces to the window they affect. Preferences belong in `AdwPreferencesDialog` on 1.5+, with pages only if needed, groups named for the task, and rows for the settings. Use a small [popover](https://developer.gnome.org/hig/patterns/containers/popovers.html) anchored to a button for related local options; Esc dismisses it.
 
+On libadwaita 1.4 or later, a typical primary window uses an `AdwToolbarView` as its `AdwApplicationWindow` content. Add an `AdwHeaderBar` as a top bar and set the main view as the toolbar view's content.
+
 In the [header bar](https://developer.gnome.org/hig/patterns/containers/header-bars.html), place New/Open/Back at the start, the view title or switcher in the center, and menus at the end. Leave draggable space. Use flat, usually symbolic buttons with tooltips. Update controls for the current view; move infrequent actions into the menu instead of filling the header.
 
 Keep the current item identifiable after the sidebar collapses or its heading scrolls away. Use the item title in the header if it would otherwise disappear.
 
-For navigation in a split view, choose the sidebar for the running version. If the binding exposes [`AdwSidebar`](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/class.Sidebar.html) (1.9+), append an `AdwSidebarSection` containing `AdwSidebarItem` objects. Connect `activated` to open the item, even if it is already selected. In Python, `hasattr(Adw, "Sidebar")` lets the same app fall back to a `GtkListBox` styled `navigation-sidebar` on 1.4. Connect `row-activated` there. Test Back followed by activating the same row on both paths.
+Libadwaita 1.9 introduced [`AdwSidebar`](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/class.Sidebar.html) for navigation in a split view. If the binding exposes it, append an `AdwSidebarSection` containing `AdwSidebarItem` objects. Connect the sidebar's `activated` signal to open the item, even if it is already selected. In Python, `hasattr(Adw, "Sidebar")` lets the same app fall back to a `GtkListBox` styled `navigation-sidebar` on older versions. Connect `row-activated` there. Test Back followed by activating the same row on both paths.
 
-Give each destination one horizontal row. Align the title to the start and keep any short detail on the same line. Use the title alone when the content has no artwork. Put longer details on the destination page.
+Give each destination one horizontal row. Align the title to the start. If titles alone do not distinguish the destinations, add a short detail such as the folder name on the same line. Use text for content that has no artwork. Put longer details on the destination page.
 
 ## Choose how the content reads
 
