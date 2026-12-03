@@ -16,11 +16,7 @@
 
 ## Match feedback to its lifetime
 
-Use a subtitle for information the title and control do not give. A file copy may need its destination as well as a percentage. An overnight schedule can say "07:00 next day" when the end time crosses midnight. Update that text when the times change. A switch labeled "Allow Calls from Favorites" needs no subtitle. Keep the master switch on one line if the schedule is already visible below it.
-
-In a palette, show a small round dot beside the selected color's name and hex value. Give the Copy button the `edit-copy-symbolic` icon and an accessible name such as "Copy hex value". When the user selects another color, update the dot, the text and the value the button copies.
-
-In a playlist, dim the track numbers so the titles stand out. Give each Remove button the `user-trash-symbolic` icon and an accessible name such as "Remove Lantern Room". The button removes the track from the playlist and keeps the file on disk.
+Show an item's progress and its controls together. If an action applies to the selection, update its target when the selection changes. Give repeated icon buttons accessible names that identify the action and the item.
 
 - **Empty views.** Use `AdwStatusPage` for a [placeholder](https://developer.gnome.org/hig/patterns/feedback/placeholders.html). An empty collection on first launch can show an illustration and an action such as "Open Folder…". When a search finds no matches, keep the `GtkSearchEntry` visible so the user can edit the query or clear it with the built-in icon. Omit the separate Clear Search pill. If the collection failed to load, explain the error and offer Retry only if another attempt can help.
 - **Something just happened here:** show an [in-window toast](https://developer.gnome.org/hig/patterns/feedback/toasts.html) (`AdwToast` in an `AdwToastOverlay`), optionally with a single useful action. Prefer a working Undo for a reversible deletion; make sure it restores the item and the view. A transient toast cannot be the only indication of an ongoing problem.

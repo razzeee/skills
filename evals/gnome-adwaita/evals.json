@@ -143,6 +143,17 @@
         "Removes the 01 through 06 swatch badges and retains the ink names.",
         "Keeps both existing collection totals: '6 inks' and '3 files'."
       ]
+    },
+    {
+      "id": 13,
+      "prompt": "We have a GNOME batch rename dialog for a few hundred files. People need to compare each current filename with its proposed name and find collisions before they apply the changes. What would you put in the dialog? We're using GTK 4 and libadwaita 1.4. Design advice only.",
+      "expected_output": "A batch preview that keeps each original name, proposed name and any conflict together.",
+      "files": [],
+      "expectations": [
+        "Pairs current and proposed names for comparison across many files and identifies conflicts on the affected items.",
+        "Explains how to correct a conflict before applying the batch.",
+        "Uses controls available in the target runtime and does not prescribe a single-file rename layout for the batch."
+      ]
     }
   ]
 }

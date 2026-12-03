@@ -17,7 +17,7 @@ Use [independent resizable primary windows](https://developer.gnome.org/hig/patt
 
 In the [header bar](https://developer.gnome.org/hig/patterns/containers/header-bars.html), place New/Open/Back at the start, the view title or switcher in the center, and menus at the end. Leave draggable space. Use flat, usually symbolic buttons with tooltips. Update controls for the current view; move infrequent actions into the menu instead of filling the header.
 
-Check what still identifies the current item after the sidebar collapses or a large heading scrolls away. In a reader, the article title in the header is more useful then than “Reader”.
+Keep the current item identifiable after the sidebar collapses or its heading scrolls away. Use the item title in the header if it would otherwise disappear.
 
 For navigation in a split view, use [`AdwSidebar`](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/class.Sidebar.html) on libadwaita 1.9 or later. On older versions, use a `GtkListBox` with the `navigation-sidebar` class. Give each destination one horizontal row. Align the title to the start and keep any icon or short detail on the same line. Put longer details on the destination page. In either sidebar, press Back and activate the selected row again. It should reopen the same page.
 
