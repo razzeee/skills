@@ -8,12 +8,15 @@ A heading can give the size of a collection. When position matters, show the pos
 
 In a settings row, let the title name the setting and the control show its value. Read those together before adding a subtitle. If another setting changes what that value means, show the missing context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
 
+When a value opens a picker, use a standard button with a visible background in its resting state. Check that the editable value stands apart from explanatory text in light and dark appearances.
+
 Check the [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of text people need to search, compare or act on. Measure against its rendered background, including opacity. Aim for at least 4.5:1 for normal text and 3:1 for large text. If a stock subtitle is too faint, use a theme-aware body label and distinguish the title by weight.
 
 ## Items and actions
 
 - In a compact list of file operations, use a file-type symbolic icon for each row prefix. Center the icons on equal circular backgrounds so the filenames line up. Check that the circles remain visible in light and dark appearances.
-- For color comparisons, show each color as a plain sample beside its name. For the selected color, show a small round sample beside its name and value. Bind the sample, label and clipboard action to the same selection. Use `edit-copy-symbolic` for the copy button and name the value it copies for assistive technology.
+- When people choose by color, give the samples most of the space. Put the names below the samples in a grid. Reduce the column count as the window narrows so the samples remain broad patches of color. Mark the selected sample on the patch itself. Beside the selected name and value, show a small round sample. Bind it and the clipboard action to the same selection. Use `edit-copy-symbolic` for the copy button and name the value it copies for assistive technology.
+- When a row identifies a person, prefix their full name with an `AdwAvatar`. Use their photo if supplied, or initials derived from the name. Keep the role readable beside the name when people search by role.
 - When removing an entry from a collection, keep the underlying item and its entries in other collections. Use `user-trash-symbolic` on the row button and give it an accessible name that identifies the item. In an ordered collection, Undo restores the entry at its original position.
 - In a standalone form that acts on one file, identify the file above the field. A large, thin file outline in the theme foreground works without a colored badge. Center the pill-shaped primary button below the field when it is the only command there. A form anchored to an already visible item can use that context instead.
 

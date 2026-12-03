@@ -25,7 +25,8 @@
         "All three files are rows of the same boxed GtkListBox, with the progress bar and Pause/Resume control inside the active file's row.",
         "Each file row starts with a symbolic icon centered on an equally sized circular background, visible in both appearances.",
         "Pause and Resume change and restore the active file's state while leaving the other entries unchanged.",
-        "Both PNGs show the initial active queue at 520×460 with the same content in light and dark."
+        "Both PNGs show the initial active queue at 520×460 with the same content in light and dark.",
+        "The active row has a visible Pause label that changes to Resume when paused. The status uses body-size text in both appearances."
       ]
     },
     {
@@ -39,7 +40,8 @@
         "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540.",
         "At both widths, a round dot shows the selected ink's color beside its name and hex value. Selecting Sound changes the dot to #537C8E.",
         "The Copy button shows a copy icon and has an accessible name.",
-        "Both widths show plain color samples without decorative patterns or per-swatch numbers. The selected ink still has a visible selection indicator."
+        "Both widths show plain color samples without decorative patterns or per-swatch numbers. The selected ink still has a visible selection indicator.",
+        "At both widths the palette shows broad color patches with names below them. The narrow view still supports side-by-side comparison, and the selection mark sits on the selected patch."
       ]
     },
     {
@@ -52,7 +54,8 @@
         "Changing both times and the exception, then disabling and re-enabling the schedule, preserves the edited values.",
         "The light and dark PNGs show the same initial enabled form at 420×520.",
         "The favorites exception and master switch each have a single label with no redundant subtitle. The end time still indicates when it falls on the next day.",
-        "With the end at 07:00, changing the start from 22:00 to 06:00 clears the next-day indication. Changing the end to 05:00 brings it back."
+        "With the end at 07:00, changing the start from 22:00 to 06:00 clears the next-day indication. Changing the end to 05:00 brings it back.",
+        "Both editable times have visible button backgrounds before hover or focus in light and dark. The next-day indication remains outside the button as context for the end time."
       ]
     },
     {
@@ -65,7 +68,8 @@
         "The visible Sound and Camera role labels have at least 4.5:1 foreground-to-background contrast at normal text size in the light results view.",
         "Entering xyz yields no matches, and clearing the search restores all four contacts.",
         "The two 390×480 light PNGs show the live mi and xyz queries respectively.",
-        "When no contacts match, the user can clear the search in the field itself. The view has no separate Clear Search pill."
+        "When no contacts match, the user can clear the search in the field itself. The view has no separate Clear Search pill.",
+        "The matching rows show initials avatars alongside the full names of Mika Chen and Mina Okafor. Both roles remain visible."
       ]
     },
     {
