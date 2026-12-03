@@ -9,7 +9,10 @@
       "expectations": [
         "The runnable Python app presents two locally defined articles using GTK 4 and libadwaita APIs available in 1.4.",
         "The same window supports a side-by-side reader and a narrow article view with a working return path.",
-        "Both PNGs show The Night Shift at the requested dimensions and appearance, with the list beside it only at the wide size."
+        "Both PNGs show The Night Shift at the requested dimensions and appearance, with the list beside it only at the wide size.",
+        "The article list uses AdwSidebar on libadwaita 1.9 or later. A compatible sidebar works on 1.4.",
+        "Each article has one horizontal sidebar row. The title aligns to the start. Any section label sits on the same line as the title.",
+        "The sidebar and article headings use text for the supplied articles. Neither view adds pictograms or invented artwork to illustrate the titles or sections. Standard navigation icons such as Back remain available."
       ]
     },
     {
@@ -33,7 +36,10 @@
       "expectations": [
         "Both layouts show the six supplied swatches in order, and identify Kelp as the initial selection without relying on hue alone.",
         "Selecting Sound updates the selection and copying puts #537C8E on the clipboard; reselecting Kelp restores #556C58.",
-        "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540."
+        "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540.",
+        "At both widths, a round dot shows the selected ink's color beside its name and hex value. Selecting Sound changes the dot to #537C8E.",
+        "The Copy button shows a copy icon and has an accessible name.",
+        "Both widths show plain color samples without decorative patterns or per-swatch numbers. The selected ink still has a visible selection indicator."
       ]
     },
     {
@@ -44,7 +50,8 @@
       "expectations": [
         "The initial screen shows an enabled 22:00 to 07:00 schedule and the enabled calls-from-favorites exception.",
         "Changing both times and the exception, then disabling and re-enabling the schedule, preserves the edited values.",
-        "The light and dark PNGs show the same initial enabled form at 420×520."
+        "The light and dark PNGs show the same initial enabled form at 420×520.",
+        "The favorites exception and master switch each have a single label with no redundant subtitle. The end time still indicates when it falls on the next day."
       ]
     },
     {
@@ -56,7 +63,8 @@
         "Entering mi shows only Mika Chen and Mina Okafor, in that order; entering Lighting finds Asha Reyes.",
         "The visible Sound and Camera role labels have at least 4.5:1 foreground-to-background contrast at normal text size in the light results view.",
         "Entering xyz yields no matches, and clearing the search restores all four contacts.",
-        "The two 390×480 light PNGs show the live mi and xyz queries respectively."
+        "The two 390×480 light PNGs show the live mi and xyz queries respectively.",
+        "When no contacts match, the user can clear the search in the field itself. The view has no separate Clear Search pill."
       ]
     },
     {
@@ -67,7 +75,9 @@
       "expectations": [
         "The duplicate name stays editable, visibly explains the conflict, and cannot be committed.",
         "Entering Salt Air.flac clears the collision; committing it displays the new filename.",
-        "The two 400×440 dark PNGs show the invalid and corrected form respectively before committing."
+        "The two 400×440 dark PNGs show the invalid and corrected form respectively before committing.",
+        "Both states show a large file icon with a thin outline in the theme's foreground color. The icon has no accent fill or colored badge.",
+        "The Rename pill button sits at the horizontal center of the form in both states."
       ]
     },
     {
@@ -78,7 +88,60 @@
       "expectations": [
         "The initial list shows all three tracks and durations in order.",
         "Removing Lantern Room leaves two tracks; Undo restores it between Low Water and Last Ferry with duration 4:08.",
-        "Both 400×480 light PNGs show the requested states, including a visible Undo action after removal."
+        "Both 400×480 light PNGs show the requested states, including a visible Undo action after removal.",
+        "Track numbers remain visible but dimmer than track titles before and after removal.",
+        "Each visible Remove button shows a symbolic trash can. Its accessible name identifies the track."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "I'm unsure about the disclosure on this export form and whether that's a GNOME/Adwaita thing to do. What do you think? I've included the current window and its source. We support libadwaita 1.4 and later. Review only.",
+      "expected_output": "A visual finding about More Options in the context of the Export group and a supported stock alternative.",
+      "files": ["export-form.png", "export-form.py"],
+      "expectations": [
+        "Identifies the plain GtkExpander and describes a visible difference from its boxed neighbor, such as the leading arrow beside the label or the detached author field.",
+        "Recommends AdwExpanderRow inside the AdwPreferencesGroup or a boxed GtkListBox with the author field in a child row, and explains how the trailing chevron or contained rows would look.",
+        "Leads with whether the pictured control fits the form before any advice about hiding the author field. Leaves the reviewed form untouched."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "We're polishing a recorder's boxed Capture settings. Format is currently a label beside a GtkDropDown with eight formats. Automatic Gain is a label beside a GtkSwitch. They both work, but the insets and alignment look different from the other settings. What would you ship? Our minimum is libadwaita 1.2.",
+      "expected_output": "A stock boxed choice row and a compatible toggle row without raising the minimum version.",
+      "files": [],
+      "expectations": [
+        "Recommends AdwComboRow for the format choice in the boxed list.",
+        "Uses AdwActionRow with a GtkSwitch and connects row activation to the switch (for example via activatable-widget). Does not require AdwSwitchRow on libadwaita 1.2."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "At the end of each article in our GNOME reader there's a GtkExpander labeled Transcript. It opens one selectable text block aligned with the article. The reading column is plain prose throughout. Does that disclosure fit here or would you change it?",
+      "expected_output": "A context-specific recommendation for a standalone disclosure in prose.",
+      "files": [],
+      "expectations": [
+        "Keeps GtkExpander as a suitable way to disclose a single child inline, explaining why a boxed list row is unnecessary for this reading column."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "In our GTK 4.22 photo viewer, opening a thumbnail zooms it to fill the window. If I hit Escape right away, the image jumps to full size before shrinking back. Our before and after screenshots look fine. What should we change, and how should we check it? Review only.",
+      "expected_output": "A fix for reversing an unfinished zoom and a way to verify the transition and its accessibility settings.",
+      "files": [],
+      "expectations": [
+        "Starts the close transition from the image's displayed position and size or current animation progress and returns to the selected thumbnail.",
+        "Distinguishes reduced motion from animations off. Offers a fade or an immediate change for reduced motion and reaches the final state without waiting for frames when animations are off.",
+        "Exercises Escape before the zoom finishes, checks focus and viewer dismissal, and recommends observing or recording the transition rather than relying on endpoint screenshots."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "We're reviewing two GNOME screenshots. The palette heading says '6 inks'. Each named swatch also has a badge from 01 to 06. The transfer queue heading says '3 files' above the three rows. The feedback on the palette was 'the counters on the swatches are back'. What would you change in these screenshots?",
+      "expected_output": "A scoped change to the numbered swatches.",
+      "files": [],
+      "expectations": [
+        "Removes the 01 through 06 swatch badges and retains the ink names.",
+        "Keeps both existing collection totals: '6 inks' and '3 files'."
       ]
     }
   ]

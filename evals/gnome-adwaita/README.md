@@ -2,7 +2,11 @@
 
 Resolve fixture paths in `evals.json` relative to this directory.
 
-Run each prompt from `evals.json` twice in fresh sessions: once with `gnome-adwaita`, once without a design skill. Give both the same prompt, input files, model, tools, capture instructions, and opportunity to inspect and refine their work. Keep each runnable `app.py` and its images in a separate output directory. For the reader, copy `field-notes.json` alongside the app.
+Run each prompt from `evals.json` in two fresh sessions. To test a revision, use the original skill in one session and the revised skill in the other. To test the skill itself, compare it with a session without a design skill. Use the same model, tools, prompt, fixtures and capture instructions. Give both sessions a chance to inspect their work. Keep `expectations` for grading.
+
+Grade both reviews against the same expectations. The Export case includes the form's source and screenshot. To capture it again, run `python capture.py export-form.py 380 280 light export-form.png` from this directory.
+
+For build cases, keep each runnable `app.py` and its images in a separate output directory. For the reader, copy `field-notes.json` alongside the app.
 
 Use the same GTK runtime, locale, font settings, renderer, and scale factor for both. `capture.py` starts the actual Python app, sizes its active `Gtk.ApplicationWindow`, and saves its rendered contents. From each output directory on a working GTK display, run the matching pair:
 
