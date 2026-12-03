@@ -6,9 +6,11 @@ Use representative content, including long names. Give the primary content the m
 
 A heading can give the size of a collection. When position matters, show the position number beside each title in dimmer text. Update the numbers after removal or Undo. Omit decorative position numbers. Keep numbers people use to identify items, such as catalog numbers.
 
-In a settings row, let the title name the setting and the control show its value. Read those together before adding a subtitle or an icon. Leave the prefix empty when it would only illustrate the title. If another setting changes what the value means, show the missing context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
+Give a switch one label that says what it controls. If the title repeats the page heading and the subtitle explains the switch, use that explanation as the title and drop the subtitle. For example, under Quiet Hours, “Silence Notifications” works on its own. Leave the prefix empty when it would only illustrate the title.
 
-When a value opens a picker, use a standard button with a visible background in its resting state. Check that the editable value stands apart from explanatory text in light and dark appearances.
+Use supporting text for information the title and value cannot convey. If another setting changes what a value means, show that context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
+
+When a value opens a picker, put only the editable value inside the button. Put derived context such as “Next day” in a separate label beside it: the picker edits the clock time, not the day. Check that the button has a visible background at rest in light and dark appearances.
 
 Check the [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of text people need to search, compare or act on. Measure against its rendered background, including opacity. Aim for at least 4.5:1 for normal text and 3:1 for large text. If a stock subtitle is too faint, use a theme-aware body label and distinguish the title by weight.
 
