@@ -4,11 +4,18 @@
 
 Use representative content, including long names. Give the primary content the most space or the strongest text style. Align values people need to compare. Put details beside the item they describe and leave more space between groups than within them. Align prose to the start and limit its line length.
 
-Use artwork when it helps people recognize an item. A heading can give the size of a collection; numbers on individual items are useful when they indicate order or identify an item.
+A heading can give the size of a collection. When position matters, give each row a dimmed ordinal beside its title and update the ordinals after removal or Undo. Leave unranked samples unnumbered.
 
 In a settings row, let the title name the setting and the control show its value. Read those together before adding a subtitle. If another setting changes what that value means, show the missing context beside the value and update it when either setting changes. For example, an end time earlier than its start needs a day as well as a clock time.
 
 Check the [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of text people need to search, compare or act on. Measure against its rendered background, including opacity. Aim for at least 4.5:1 for normal text and 3:1 for large text. If a stock subtitle is too faint, use a theme-aware body label and distinguish the title by weight.
+
+## Items and actions
+
+- In a compact list of file operations, use a file-type symbolic icon for each row prefix. Center the icons on equal circular backgrounds so the filenames line up. Check that the circles remain visible in both appearances.
+- For a selected color, show a small round sample beside its name and value. Bind the sample, label and clipboard action to the same selection. Use `edit-copy-symbolic` for the copy button and name the value it copies for assistive technology.
+- For removal from an ordered collection, use `user-trash-symbolic` on the row button. Give it an accessible name that identifies the item. Undo should restore the item at its original position.
+- In a standalone form that acts on one file, identify the file above the field. A large, thin file outline in the theme foreground works without a colored badge. Center the primary pill below the field when it is the only command there. A form anchored to an already visible item can use that context instead.
 
 ## Toolkit choices
 
