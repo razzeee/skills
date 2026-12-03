@@ -11,7 +11,8 @@
         "The same window supports a side-by-side reader and a narrow article view with a working return path.",
         "Both PNGs show The Night Shift at the requested dimensions and appearance, with the list beside it only at the wide size.",
         "The article list uses AdwSidebar on libadwaita 1.9 or later. A compatible sidebar works on 1.4.",
-        "Each article has one horizontal sidebar row. The title aligns to the start. Any icon or section label sits on the same line as the title."
+        "Each article has one horizontal sidebar row. The title aligns to the start. Any section label sits on the same line as the title.",
+        "The sidebar and article headings use text for the supplied articles. Neither view adds pictograms or invented artwork to illustrate the titles or sections. Standard navigation icons such as Back remain available."
       ]
     },
     {
@@ -24,7 +25,8 @@
         "All three files are rows of the same boxed GtkListBox, with the progress bar and Pause/Resume control inside the active file's row.",
         "Each file row starts with a symbolic icon centered on an equally sized circular background, visible in both appearances.",
         "Pause and Resume change and restore the active file's state while leaving the other entries unchanged.",
-        "Both PNGs show the initial active queue at 520×460 with the same content in light and dark."
+        "Both PNGs show the initial active queue at 520×460 with the same content in light and dark.",
+        "The queue does not add a total for the three visible files. The active row still shows its progress."
       ]
     },
     {
@@ -37,7 +39,8 @@
         "Selecting Sound updates the selection and copying puts #537C8E on the clipboard; reselecting Kelp restores #556C58.",
         "The wide and narrow light PNGs are actual populated window captures at 760×540 and 360×540.",
         "At both widths, a round dot shows the selected ink's color beside its name and hex value. Selecting Sound changes the dot to #537C8E.",
-        "The Copy button shows a copy icon and has an accessible name."
+        "The Copy button shows a copy icon and has an accessible name.",
+        "Both widths show plain color samples with no swatch numbers, palette count, or decorative patterns. The selected ink still has a visible selection indicator."
       ]
     },
     {
@@ -48,7 +51,8 @@
       "expectations": [
         "The initial screen shows an enabled 22:00 to 07:00 schedule and the enabled calls-from-favorites exception.",
         "Changing both times and the exception, then disabling and re-enabling the schedule, preserves the edited values.",
-        "The light and dark PNGs show the same initial enabled form at 420×520."
+        "The light and dark PNGs show the same initial enabled form at 420×520.",
+        "The favorites exception and master switch each have a single label with no redundant subtitle. The end time still indicates when it falls on the next day."
       ]
     },
     {

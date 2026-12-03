@@ -6,7 +6,9 @@ Start with representative content, including an awkwardly long title or name. A 
 
 Work in reading order. Give the primary content the strongest type role or the most space, with metadata close to what it describes. Align items people compare to a common edge. Keep spacing within a group tighter than spacing between groups. Reserve centered text for short messages; align longer prose to the start and clamp its measure before lines become tiring. An extra subtitle, divider, badge, or boxed group should communicate a distinction the layout doesn't already convey.
 
-Let one detail carry the character: artwork from the collection, the rhythm of a track list, or the proportions of a reading column. Keep the surrounding controls familiar. Use the same verb from the initiating action through its feedback. Prefer a native transition that explains where the content went over motion added just to make a screen feel lively.
+Use artwork the collection supplies, such as album covers or photographs. For a text-only reader, use the article titles in the sidebar and the section label above the article. Invented illustrations beside those labels compete with the text. Keep the surrounding controls familiar. Use the same verb for an action and its feedback. Prefer a native transition that explains where the content went.
+
+Show numbers people use: track positions in a playlist, transfer progress, or the number of matches in a filtered directory. Omit totals for a short queue whose rows are all visible. In a palette, the ink names and colors identify the swatches. Leave off ordinal badges, a palette total, and decorative patterns that change how the sample color looks.
 
 In a single-file form such as Rename, place a large symbolic icon above the filename. Draw a thin outline in the theme's foreground color, for example at 64 px, without a colored tile. Center the pill button below the field. Show validation feedback beside the field.
 

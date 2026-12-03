@@ -16,7 +16,7 @@
 
 ## Match feedback to its lifetime
 
-Include the context that makes a value useful. A file copy may need its destination as well as a percentage; an overnight schedule can say “07:00 next day” when the end time crosses midnight. Derive these labels from the current values so they stay accurate after edits.
+Use a subtitle for information the title and control do not give. A file copy may need its destination as well as a percentage. An overnight schedule can say "07:00 next day" when the end time crosses midnight. Update that text when the times change. A switch labeled "Allow Calls from Favorites" needs no subtitle. Keep the master switch on one line if the schedule is already visible below it.
 
 In a palette, show a small round dot beside the selected color's name and hex value. Give the Copy button the `edit-copy-symbolic` icon and an accessible name such as "Copy hex value". When the user selects another color, update the dot, the text and the value the button copies.
 
