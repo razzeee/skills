@@ -1,0 +1,19 @@
+---
+name: ultrastar-karaoke
+description: Prepare or repair pitch-scored UltraStar karaoke songs for Encore, UltraStar Deluxe, or USDB. Use when asked to add a song, chart vocal pitches and timed syllables, match a music video to a chart, test a local Encore import, or shortlist karaoke songs from listening history. For burned-in lyric videos without a playable chart, use video editing instead.
+compatibility: "The chart checker requires Python 3 and supports absolute-timed solo charts. The audio sync checker also requires FFmpeg, NumPy, and SciPy. Encore playback checks require an installed copy of Encore."
+metadata:
+  author: razzeee
+  source: https://github.com/razzeee/skills/tree/main/ultrastar-karaoke
+---
+
+# UltraStar karaoke songs
+
+1. **Identify the recording.** Check the target library and the public [USDB artist index](https://usdb.animux.de/?link=byartist) before authoring. Prefer an existing chart if it matches the intended recording and plays correctly. Check artist, album and version, especially around remasters, single edits and live recordings. For suggestions from a listening profile, check its public top tracks and look for official videos and existing charts before recommending a short list.
+2. **Pair audio and video before charting.** Use the exact official video's soundtrack as the timing reference when that version is acceptable. If the chart uses a separate studio file, compare several points across the song with [`scripts/audio-sync.py`](scripts/audio-sync.py). The video's audio should lag or lead by a consistent amount; mismatched recordings or edits cannot be fixed by one offset. Read [Media and charting](references/media-and-charting.md) for the comparison command and authoring fallback.
+3. **Chart the lead vocal.** If no matching chart exists, use the actual recording and the artist's published lyrics. Separate the lead vocal, align the lyrics, and estimate pitch. Review the alignment around long holds, instrumental gaps, repeats, and screamed sections. Use spoken syllables, preserve words when adjoining their syllables, and mark clearly unpitched sections as freestyle. A generated chart starts as a draft; passing the file checks does not prove it sings correctly.
+4. **Finish and validate.** Choose a few golden notes on recognizable, confidently pitched syllables. Set a preview and a complete-phrase medley around a good hook. Follow [Media and charting](references/media-and-charting.md) for note types and timing units. Include official square single or album art as a local JPEG referenced by `#COVER`. Keep the chart and named media together, then run `python scripts/check-chart.py "<path to chart.txt>" --duration <audio seconds>`. Review flagged phrases with the audio, including the first and last vocal lines and entrances after instrumental breaks.
+5. **Test in Encore when requested.** Find the configured library root in Settings, or read the `library_folders` table in the installed app's SQLite database. Stage the complete new song folder outside the library, then move it in as a unit. Rescan through Encore and verify the imported media, golden-note flag, and preview cue. Start the song normally and confirm that the audio clock advances, lyrics and notes appear, and the video renders if one was supplied. Quit without saving scores unless requested. Avoid taking over an active singing session, and report any check that could not be done. Encore can add stem files and tags after import; preserve these if editing the installed copy.
+6. **Keep publication separate.** A local import does not add a song to USDB. If the user wants publication, show the reviewed chart and exact timing source. Use the user's approved, authenticated submission flow. Confirm the resulting song page before reporting it as published.
+
+Report the installed path, recording/video used, and which of file validation, actual playback, microphone scoring, and full-song sync were checked.
