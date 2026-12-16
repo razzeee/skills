@@ -62,6 +62,10 @@ Applies the C type conventions used in Mutter, xdg-desktop-portal, Flatpak, and 
 
 Designs, builds, and reviews native GTK 4 and libadwaita interfaces. Covers visual hierarchy, typography, adaptive navigation, accessible controls, and refining the running window from screenshots.
 
+### `ultrastar-karaoke`
+
+Creates and repairs pitch-scored UltraStar karaoke songs for Encore, UltraStar Deluxe, and USDB. Includes scripts to check chart timing and local media references, and to measure audio and video sync.
+
 ## Install
 
 ```bash
@@ -86,6 +90,10 @@ npx skills add razzeee/skills --skill glib-c-conventions
 
 ```bash
 npx skills add razzeee/skills --skill gnome-adwaita
+```
+
+```bash
+npx skills add razzeee/skills --skill ultrastar-karaoke
 ```
 
 Or install all skills:
