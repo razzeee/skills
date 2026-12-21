@@ -48,7 +48,13 @@ Usually affects only Intensity channels, but can be set to affect all.
 
 ### Blackout
 
-Sets ALL HTP channels in ALL universes to zero. Channels stay at zero regardless of running functions. When switched off, functions resume control.
+Blackout forces HTP output to zero across all universes. Running functions
+continue to advance. Releasing blackout restores the current look.
+
+In QLC+ 4.14.3, WebSocket channel values can still show the running scene
+during blackout. Use an isolated Loopback patch to verify that the output
+dimmers reach zero, follow the current look on release and return to zero
+when you stop all playback.
 
 ### Palettes (v5)
 
@@ -288,9 +294,34 @@ Input profiles map physical controller knobs/faders to QLC+ controls.
 
 ## Timing Calculations
 
-- For a timed `SingleShot` chaser, add the step durations using the active SpeedModes. To locate a step on a Show track, add the durations of the preceding steps to the chaser's start time.
+- For a timed `SingleShot` chaser, add the step durations using the active SpeedModes to get the nominal runtime. To locate a planned cue on a Show track, add the preceding durations to the chaser's start time.
 - For nested chasers, compare the parent step's duration with the child's runtime. Include any overlapping fade or separately scheduled ending when checking the final cue.
 - If a fixture goes dark at the expected cue time, see [Diagnose an unexpected blackout](references/playback-and-rebuilds.md#a-fixture-goes-dark-unexpectedly).
+
+### Audio drift in QLC+ 4.14.3
+
+Check the configured master timer frequency. The default 50 Hz gives a
+20 ms tick. For time-based chasers, `ChaserRunner` advances at most one
+step per tick. It carries only the remainder of elapsed time divided by
+the completed step's duration. Two 10 ms steps consume at least
+40 ms. A section can fall behind the recording even when its XML durations
+add up exactly. A parent chaser can cut off the late cues at the next section.
+
+For dense time-based chasers, sample the intended output on the playback
+clock. Round absolute cue boundaries to ticks, then subtract adjacent
+boundaries to get durations. Combine changes that land on the same tick
+and check that short accents survive. Rounding each duration up separately
+stretches the chaser. Preserve the Show offset, section boundaries and
+recording length.
+
+Test a disposable copy with hardware outputs disconnected and audio routed
+to a silent monitor. Record QLC+ audio and Loopback DMX on a common clock.
+Compare distinctive cues within long sections, across transitions and at
+the ending. Check the capture for gaps and ambiguous repeated patterns.
+Playback can still slip under memory pressure. If a monitored replay
+crashes, repeat it with the WebSocket client disconnected before drawing
+conclusions about the cause. Check the timer and runner again for other
+versions.
 
 ## Best Practices
 
