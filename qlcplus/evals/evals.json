@@ -1,0 +1,16 @@
+{
+  "skill_name": "qlcplus",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In QLC+ 4.14.3 at default settings my Show starts audio and a SingleShot lighting chaser together. A section has 1000 per-step cues with FadeIn=0 and Hold=10 ms. The XML totals 10 seconds, but the lights fall behind and the next section interrupts them. Explain why, how to export this safely, and how to verify the fix without a rig.",
+      "expected_output": "Identify the master timer limit, preserve the section clock and measure actual playback against audio.",
+      "files": [],
+      "expectations": [
+        "Explains why the default 20 ms tick makes the uninterrupted section take at least 20 seconds.",
+        "Resamples or combines cues without lengthening the recording or section.",
+        "Compares native lighting output with captured audio during the section in isolation."
+      ]
+    }
+  ]
+}
